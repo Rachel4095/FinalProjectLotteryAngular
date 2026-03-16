@@ -1,0 +1,96 @@
+/* עיצוב כללי לגוף הדף */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f4f7f6;
+    direction: rtl;
+  }
+  
+  /* תפריט הניווט */
+  .navbar {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 0.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #2d3436;
+    background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: #636e72;
+    font-weight: 500;
+    padding: 8px 12px;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+  }
+  
+  .nav-links a:hover {
+    color: #6c5ce7;
+  }
+  
+  /* עיצוב קישור פעיל */
+  .nav-links a.active {
+    color: #6c5ce7;
+    border-bottom: 2px solid #6c5ce7;
+  }
+  
+  /* כפתור כניסת מנהל מיוחד */
+  .login-btn {
+    background-color: #6c5ce7;
+    color: white !important;
+    border-radius: 8px;
+    border: none !important;
+  }
+  
+  .login-btn:hover {
+    background-color: #5849c4;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+  }
+  
+  /* אזור התוכן */
+  .content-area {
+    min-height: calc(100vh - 160px); /* מבטיח שהפוטר יהיה למטה */
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* פוטר */
+  .footer {
+    background-color: #2d3436;
+    color: #dfe6e9;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+  }
+  
+  .footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }

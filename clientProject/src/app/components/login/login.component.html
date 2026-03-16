@@ -1,0 +1,50 @@
+
+<div class="login-container">
+    <form class="login-box" #loginForm="ngForm" (ngSubmit)="onLogin()">
+      <h2>התחברות למערכת</h2>
+  
+      <div class="server-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+  
+      <div class="form-group">
+        <label for="email">אימייל</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          [(ngModel)]="loginData.email" 
+          #email="ngModel" 
+          required 
+          email
+          placeholder="example@mail.com">
+        <div class="error" *ngIf="email.invalid && (email.dirty || email.touched)">
+          <small *ngIf="email.errors?.['required']">יש להזין כתובת אימייל</small>
+          <small *ngIf="email.errors?.['email']">פורמט האימייל אינו תקין</small>
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="password">סיסמה</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          [(ngModel)]="loginData.password" 
+          #password="ngModel" 
+          required
+          placeholder="הזן את סיסמתך">
+        <div class="error" *ngIf="password.invalid && (password.dirty || password.touched)">
+          <small *ngIf="password.errors?.['required']">סיסמה היא שדה חובה</small>
+        </div>
+      </div>
+  
+      <button type="submit" [disabled]="loginForm.invalid" class="btn-login">
+        התחברות
+      </button>
+  
+      <div class="form-footer">
+        <p>עדיין אין לך חשבון? <a routerLink="/register">להרשמה לחצי כאן</a></p>
+      </div>
+    </form>
+  </div>

@@ -1,0 +1,80 @@
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    direction: rtl;
+  }
+  
+  .login-box {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+  }
+  
+  input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box; /* חשוב כדי שהפדינג לא ינפח את האינפוט */
+  }
+  
+  input:focus {
+    border-color: #6c5ce7;
+    outline: none;
+  }
+  
+  .btn-login {
+    width: 100%;
+    padding: 12px;
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  
+  .btn-login:disabled {
+    background-color: #ccc;
+  }
+  
+  .error {
+    color: #ff7675;
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  
+  .form-footer {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  
+  .form-footer a {
+    color: #6c5ce7;
+    text-decoration: none;
+    font-weight: bold;
+  }

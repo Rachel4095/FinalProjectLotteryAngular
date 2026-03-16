@@ -1,0 +1,138 @@
+<!-- <div class="results-container">
+    <h2 class="results-title">🏆 תוצאות ההגרלה 🏆</h2>
+
+    <div class="results-grid">
+        <div class="result-card" *ngFor="let result of raffleResults">
+            <div class="card-header">
+                <span class="raffle-id">הגרלה #{{ result.raffleId }}</span>
+                <div class="trophy-icon">🥇</div>
+            </div>
+
+            <div class="card-body">
+                <div class="info-group">
+                    <label>הפרס:</label>
+                    <span class="product-name">{{ result.productName || 'מוצר ללא שם' }}</span>
+                </div>
+
+                <div class="winner-section">
+                    <label>הזוכה המאושר:</label>
+                    <div class="winner-name">{{ result.userName || 'טרם נקבע זוכה' }}</div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <small>מזהה משתמש: {{ result.userId }}</small>
+                <small>מזהה מוצר: {{ result.productId }}</small>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="raffleResults.length === 0" class="no-results">
+        <p>ההגרלה טרם בוצעה. הישארו מעודכנים!</p>
+    </div>
+</div> -->
+
+
+
+
+
+
+<!-- <div class="raffle-container">
+    <h2>ניהול הגרלות מערכת</h2>
+  
+    @if (raffleResults.length > 0) {
+      <div class="status-card success">
+        <div class="icon">✅</div>
+        <div>
+          <h3>ההגרלה בוצעה בהצלחה!</h3>
+          </div>
+      </div> <div class="results-table-wrapper">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>שם המוצר</th>
+              <th>שם הזוכה</th>
+              <th>מזהה זוכה</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (res of raffleResults; track res.raffleId) {
+              <tr>
+                <td><strong>{{ res.productName }}</strong></td>
+                <td class="winner-cell">⭐ {{ res.userName }}</td>
+                <td>{{ res.userId }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } 
+    @else {
+      <div class="status-card empty">
+        <div class="icon">🎰</div>
+        <h3>טרם בוצעה הגרלה לסבב זה</h3>
+        <p>לחץ על הכפתור למטה כדי להגריל זוכים עבור כל המוצרים שטרם הוגרלו.</p>
+        
+        <button class="btn-primary" (click)="makeRaffle()" [disabled]="isLoading">
+          @if (isLoading) {
+            <span>מבצע הגרלה...</span>
+          } @else {
+            <span>🚀 בצע הגרלה עכשיו</span>
+          }
+        </button>
+      </div>
+    }
+  </div> -->
+
+
+  <div class="raffle-container">
+    <h2 class="results-title">🏆 ניהול הגרלות מערכת 🏆</h2>
+  
+    @if (raffleResults.length > 0) {
+      
+  
+      <div class="results-grid">
+        @for (result of raffleResults; track result.raffleId) {
+          <div class="result-card">
+            <div class="card-header">
+              <span class="raffle-id">הגרלה #{{ result.raffleId }}</span>
+              <div class="trophy-icon">🥇</div>
+            </div>
+  
+            <div class="card-body">
+              <div class="info-group">
+                <label>הפרס:</label>
+                <span class="product-name">{{ result.productName || 'מוצר ללא שם' }}</span>
+              </div>
+  
+              <div class="winner-section">
+                <label>הזוכה המאושר:</label>
+                <div class="winner-name">{{ result.userName || 'טרם נקבע זוכה' }}</div>
+              </div>
+            </div>
+  
+            <div class="card-footer">
+              <small>מזהה משתמש: {{ result.userId }}</small>
+              <small>מזהה מוצר: {{ result.productId }}</small>
+            </div>
+          </div>
+        }
+      </div>
+    } 
+    @else {
+      <div class="status-card empty">
+        <div class="icon">🎰</div>
+        <h3>טרם בוצעה הגרלה לסבב זה</h3>
+        <p>לחץ למטה כדי להגריל זוכים למוצרים שטרם הוגרלו</p>
+        
+        <button class="btn-primary" (click)="makeRaffle()" [disabled]="isLoading">
+          @if (isLoading) {
+            <span>מבצע הגרלה...</span>
+          } @else {
+            <span>🚀 בצע הגרלה עכשיו</span>
+          }
+        </button>
+      </div>
+    }
+  </div>
+  

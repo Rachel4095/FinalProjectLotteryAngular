@@ -1,0 +1,204 @@
+/* .results-container {
+    padding: 20px;
+    direction: rtl;
+    text-align: center;
+}
+
+.results-title {
+    color: #2c3e50;
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    justify-items: center;
+}
+
+.result-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 100%;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.result-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f1c40f, #f39c12);
+    padding: 15px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.info-group {
+    margin-bottom: 15px;
+}
+
+.product-name {
+    display: block;
+    font-size: 1.4rem;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.winner-section {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    border-right: 5px solid #27ae60;
+}
+
+.winner-name {
+    font-size: 1.2rem;
+    color: #27ae60;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.card-footer {
+    padding: 10px;
+    background: #f1f1f1;
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.8rem;
+    color: #7f8c8d;
+} */
+
+
+.raffle-container {
+    padding: 20px;
+    direction: rtl;
+    text-align: center;
+    background-color: #f4f7f6;
+    min-height: 100vh;
+}
+
+.results-title {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+/* שורת כפתור ייצוא ותאריך */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 0 10px;
+}
+
+.draw-date { color: #7f8c8d; font-size: 0.9rem; }
+
+/* גריד הכרטיסיות */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.result-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.result-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f1c40f, #f39c12);
+    padding: 12px 15px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.card-body { padding: 20px; text-align: right; }
+
+.info-group label, .winner-section label {
+    font-size: 0.85rem;
+    color: #95a5a6;
+    display: block;
+}
+
+.product-name {
+    display: block;
+    font-size: 1.3rem;
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.winner-section {
+    background: #f0fff4;
+    padding: 12px;
+    border-radius: 10px;
+    border-right: 5px solid #27ae60;
+}
+
+.winner-name {
+    font-size: 1.15rem;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.card-footer {
+    padding: 10px;
+    background: #f8f9fa;
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.75rem;
+    color: #bdc3c7;
+    border-top: 1px solid #f1f1f1;
+}
+
+/* עיצוב המצב הריק */
+.status-card.empty {
+    background: white;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+.btn-primary, .btn-export {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary { background: #3498db; color: white; margin-top: 20px; }
+.btn-export { background: #27ae60; color: white; }
+.btn-primary:hover, .btn-export:hover { opacity: 0.9; transform: scale(1.05); }

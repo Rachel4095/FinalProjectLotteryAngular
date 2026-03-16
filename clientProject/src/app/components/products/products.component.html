@@ -1,0 +1,257 @@
+
+
+   <div class="category-nav">
+    <div class="category-container">
+      <button class="category-item" 
+              [class.active]="selectedCategoryName() === null" 
+              (click)="selectCategory(null)">
+        הכל
+      </button>
+      <button class="category-item" 
+              *ngFor="let cat of categories" 
+              [class.active]="selectedCategoryName() === cat" 
+              (click)="selectCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+  </div>
+  
+  <div class="search-container">
+    <div class="search-box">
+      <i class="search-icon">🔍</i>
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="onSearch()" 
+        placeholder="חפש מוצר לפי שם..."
+        class="search-input"
+      >
+    </div >
+  </div>
+  <div *ngIf="isAdmin"  class="search-box">
+    <i class="search-icon">👤</i>
+    <select 
+      [(ngModel)]="selectedSponsorId" 
+      (change)="onSearchBySponsor()" 
+      class="search-input select-input">
+      <option [ngValue]="null">כל התורמים</option>
+      <option *ngFor="let s of sponsors" [ngValue]="s.id">
+        {{ s.fullName }}
+      </option>
+    </select>
+  </div>
+
+  <div  *ngIf="isAdmin" class="search-box">
+    <i class="search-icon">👥</i>
+    <input 
+      type="number" 
+      [(ngModel)]="numOfBuyers" 
+      (input)="onSearchByNumOfBuyers()" 
+      placeholder="חפש לפי מספר קונים..." 
+      class="search-input"
+      min="0">
+  </div>
+  
+  <div *ngIf="isAdmin" class="sort-container">
+    <label for="sortSelect">מיין לפי:</label>
+    <select id="sortSelect" (change)="onSortChange($event)" class="search-input select-input">
+      <option value="none">מיין לפי: </option>
+      <option value="priceAsc">המתנה היקרה ביותר</option>
+      <option value="buyersAsc"> המתנה הנרכשת ביותר  </option>
+    </select>
+  </div>
+  
+  <button *ngIf="isAdmin && !hasActiveDraws" class="btn-primary-add" (click)="newProductModal()">+ הוספת מוצר</button>
+  <div class="no-results" *ngIf="isNotFound">
+    <div class="no-results-content">
+      <span class="no-results-icon">🔍</span>
+      <p>מצטערים, לא מצאנו מוצר בשם "<strong>{{ searchTerm }}</strong>"</p>
+      <button (click)="searchTerm = ''; onSearch()" class="btn-clear">הצג את כל המוצרים</button>
+    </div>
+  </div>
+  
+  <div class="container" *ngIf="!isNotFound && products.length > 0">
+    <section class="catalog-section">
+      <h2 class="section-title">הפרסים במכירה הסינית</h2>
+      <div class="product-grid">
+        <div class="card" *ngFor="let p of products" [class.is-drawn-card]="p.isDrawn">
+          <div class="drawn-overlay" *ngIf="p.isDrawn">
+            <span class="drawn-label">הוגרל! 🎉</span>
+          </div>
+          <div class="card-image">
+            <img [src]="p.imageUrl || 'https://via.placeholder.com/200'" alt="{{p.name}}">
+          </div>
+  
+          <div class="card-content">
+            <span class="category-badge">{{ p.categoryName }}</span>
+            <h3>{{ p.name }}</h3>
+            <p class="description">{{ p.description }}</p>
+
+            <div class="card-footer">
+              <ng-container *ngIf="!p.isDrawn; else winnerTemplate">
+              <p class="price">כניסה להגרלה: <span>{{ p.price }} ₪</span></p>
+
+              <div class="action-buttons">
+                <button class="btn-add" (click)="addItemToBasket(p.id)">הוספה לסל</button>
+
+                <button  *ngIf="isAdmin"  class="btn-delete" (click)="onDeleteProduct(p.id)" title="מחק">🗑️</button>
+                <button  *ngIf="isAdmin"  class="btn-update" (click)="editProduct(p)" title="ערוך">✏️</button>
+                <button *ngIf="isAdmin" class="btn-status" (click)="openStatusModal(p.id)" title="צפה בסטטוס">
+                  📊 סטטוס
+                </button>
+                <button *ngIf="isAdmin" class="btn-buyers" (click)="openBuyersModal(p.id)" title="רשימת רוכשים">
+                  👥 רוכשים
+                </button>
+              </div>
+              </ng-container>
+             
+              <ng-template #winnerTemplate>
+                <div class="winner-info">
+                  <p class="winner-label">הזוכה המאושר/ת:</p>
+                  <p class="winner-name">{{ p.winnerName || 'טרם עודכן שם' }}</p>
+                  <p class="winner-email">{{ p.winnerEmail || 'טרם עודכן אימייל' }}</p>
+                </div>
+              </ng-template>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  
+  <div class="modal-overlay" *ngIf="showProductModal" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>{{ isEditMode ? 'עריכת מוצר: ' + newProduct.name : 'הוספת מוצר חדש' }}</h2>
+        <button class="close-btn" (click)="closeModal()">&times;</button>
+      </div>
+  
+      <form (ngSubmit)="onSaveProduct()">
+        <div class="modal-body">
+          <div class="form-group">
+            <label>שם המוצר</label>
+            <input type="text" name="name" [(ngModel)]="newProduct.name" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>מחיר כרטיס (₪)</label>
+              <input type="number" name="price" [(ngModel)]="newProduct.price" required>
+            </div>
+            <div class="form-group">
+              <label>קטגוריה (ID)</label>
+              <input type="number" name="categoryId" [(ngModel)]="newProduct.categoryId" required>
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label>תיאור הפרס</label>
+            <textarea name="description" [(ngModel)]="newProduct.description" rows="3"></textarea>
+          </div>
+  
+          <div class="form-row">
+            <div class="form-group">
+              <label>תורם (ID)</label>
+              <input type="number" name="sponsorId" [(ngModel)]="newProduct.sponsorId">
+            </div>
+            <div class="form-group">
+              <label>קישור לתמונה</label>
+              <input type="text" name="imageUrl" [(ngModel)]="newProduct.imageUrl">
+            </div>
+          </div>
+        </div>
+  
+        <div class="modal-footer">
+          <button type="button" class="btn-cancel" (click)="closeModal()">ביטול</button>
+          <button type="submit" class="btn-save">
+            {{ isEditMode ? 'שמור שינויים' : 'הוסף מוצר' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" *ngIf="showStatusModal" (click)="closeStatusModal()">
+    <div class="modal-card status-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>נתוני מכירה: {{ selectedProduct?.productName }}</h2>
+        <button class="close-btn" (click)="closeStatusModal()">&times;</button>
+      </div>
+  
+      <div class="modal-body" *ngIf="selectedProduct; else loading">
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="label">מספר רוכשים:</span>
+            <span class="value">{{ selectedProduct?.numOfBuyers || 0 }}</span>
+          </div>
+          
+          <div class="status-item">
+            <span class="label">סה"כ הכנסות:</span>
+            <span class="value price-highlight">{{ selectedProduct?.totalRevenue | currency:'ILS':'symbol':'1.0-2' }}</span>
+          </div>
+  
+          <div class="status-item">
+            <span class="label">מזהה מוצר:</span>
+            <span class="value">#{{ selectedProduct?.productId }}</span>
+          </div>
+        </div>
+      </div>
+  
+      <ng-template #loading>
+        <div class="loader-box">
+          <p>טוען נתונים...</p>
+        </div>
+      </ng-template>
+  
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeStatusModal()">סגור</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="modal-overlay" *ngIf="showBuyersModal" (click)="closeBuyersModal()">
+    <div class="modal-card buyers-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>רוכשים :</h2>
+        <button class="close-btn" (click)="closeBuyersModal()">&times;</button>
+      </div>
+  
+      <div class="modal-body" *ngIf="selectedProductWithBuyers; else loadingBuyers">
+        <div class="table-container" *ngIf="selectedProductWithBuyers && selectedProductWithBuyers.length > 0; else noBuyers">
+          <table class="buyers-table">
+            <thead>
+              <tr>
+                <th>שם מלא</th>
+                <th>אימייל</th>
+                <th>טלפון</th>
+                <th>כמות כרטיסים</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let buyer of selectedProductWithBuyers">
+                <td>{{ buyer.firstName }} {{ buyer.lastName }}</td>
+                <td>{{ buyer.email }}</td>
+                <td>{{ buyer.phone }}</td>
+                <td class="qty-column">{{ buyer.quantity }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <ng-template #noBuyers>
+          <p class="empty-msg">עדיין לא נרכשו כרטיסים למתנה זו.</p>
+        </ng-template>
+      </div>
+  
+      <ng-template #loadingBuyers>
+        <div class="loader-box">טוען רשימת רוכשים...</div>
+      </ng-template>
+  
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeBuyersModal()">סגור</button>
+      </div>
+    </div>
+  </div>

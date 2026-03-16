@@ -1,0 +1,19 @@
+<div class="winners-outer-container" *ngIf="winners.length > 0">
+    <div class="winners-header">
+      <span class="sparkle">✨</span>
+      <h2>נבחרת הזוכים הגדולה!</h2>
+      <span class="sparkle">✨</span>
+    </div>
+  
+    <div class="winners-track">
+      <div class="winner-bubble" *ngFor="let w of winners">
+        <div class="winner-icon">🏆</div>
+        <div class="winner-info">
+          <span class="winner-name">{{ w.userName }}</span>
+          <span class="won-label">זכה ב-</span>
+          <span class="prize-name">{{ w.productName }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  

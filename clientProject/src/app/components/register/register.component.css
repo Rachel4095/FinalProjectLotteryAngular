@@ -1,0 +1,130 @@
+/* מכולה ראשית - מרכזת את הטופס במסך */
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+    direction: rtl; /* תמיכה בעברית */
+  }
+  
+  /* כרטיס הטופס */
+  .register-form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+  }
+  
+  .register-form h2 {
+    margin-bottom: 25px;
+    color: #333;
+    text-align: center;
+    font-weight: 700;
+  }
+  
+  /* שורת קבוצת פלט */
+  .form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* סידור שם פרטי ושם משפחה אחד ליד השני */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  
+  label {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 600;
+  }
+  
+  /* עיצוב שדות הקלט */
+  input {
+    padding: 12px 15px;
+    border: 2px solid #e1e1e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    outline: none;
+  }
+  
+  /* מצב פוקוס - כשהמשתמש מקליק על השדה */
+  input:focus {
+    border-color: #6c5ce7;
+    box-shadow: 0 0 8px rgba(108, 92, 231, 0.2);
+  }
+  
+  /* עיצוב שדות לא תקינים בזמן שהמשתמש נוגע בהם */
+  input.ng-invalid.ng-touched {
+    border-color: #ff7675;
+  }
+  
+  /* הודעות שגיאה */
+  .error {
+    margin-top: 5px;
+    color: #ff7675;
+    font-size: 0.8rem;
+    height: 15px; /* מונע מהטופס "לקפוץ" כשהשגיאה מופיעה */
+  }
+  
+  /* כפתור הרשמה */
+  .btn-register {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background-color: #6c5ce7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  
+  .btn-register:hover:not(:disabled) {
+    background-color: #5849c4;
+    transform: translateY(-2px);
+  }
+  
+  /* מצב כפתור חסום (כשהטופס לא תקין) */
+  .btn-register:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  /* התאמה לטלפונים ניידים */
+  @media (max-width: 480px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .server-error {
+    background-color: #ffeaea;
+    color: #d63031;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ff7675;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    /* אנימציה קטנה כדי שתשים לב לזה */
+    animation: shake 0.2s ease-in-out 0s 2;
+  }
+  
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(5px); }
+    50% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+  }

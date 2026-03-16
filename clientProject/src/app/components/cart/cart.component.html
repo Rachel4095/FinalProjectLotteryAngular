@@ -1,0 +1,72 @@
+
+<div class="cart-wrapper">
+    <h1 class="cart-title">הסל שלי ({{ cart?.items?.length }} פריטים)</h1>
+  
+    <div class="cart-layout" *ngIf="cart && cart.items.length > 0; else emptyCart">
+      
+      <div class="cards-grid">
+        <div class="product-card" *ngFor="let item of cart.items" [class.item-drawn]="item.isDrawn">
+
+          <div class="drawn-warning" *ngIf="item.isDrawn">
+            <span>⚠️ מוצר זה כבר הוגרל! יש להסירו כדי להמשיך.</span>
+          </div>
+
+          <div class="card-content">
+            <div class="item-details">
+              <span class="product-name">{{ item.productName }}</span>
+              <span class="unit-price">מחיר ליחידה: {{ item.price }} ₪</span>
+            </div>
+  
+            <div class="card-footer">
+              <div class="quantity-box" *ngIf="!item.isDrawn">
+                <button class="qty-btn" (click)="decreaseItem(item.productId, 1)">-</button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button class="qty-btn" (click)="increaseItem(item.productId, 1)">+</button>
+              </div>
+              
+              <div class="subtotal-box">
+                <span class="subtotal-label">סה"כ:</span>
+                <span class="subtotal-amount">{{ item.subtotal }} ₪</span>
+              </div>
+  
+              <button class="remove-icon-btn" (click)="removeItem(item.productId)" title="הסר מהסל">
+                 🗑️
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="order-summary-card">
+        <h3>סיכום הזמנה</h3>
+        <hr>
+        <div class="summary-line">
+          <span>סה"כ לתשלום:</span>
+          <span class="total-price">{{ cart.totalAmount }} ₪</span>
+        </div>
+        <!-- <button class="checkout-button" (click)="completeOrder()">להשלמת הזמנה </button> -->
+        <button 
+        class="checkout-button" 
+        (click)="completeOrder()" 
+        [disabled]="hasDrawnItems()"
+        [class.btn-disabled]="hasDrawnItems()">
+        <!-- {{ hasDrawnItems() ? 'הסר מוצרים שהוגרלו!' : 'להשלמת הזמנה' }} -->
+          להשלמת הזמנה
+       </button>
+
+        <button routerLink="/products" class="continue-shopping">חזרה לחנות</button>
+
+        <p class="error-text" *ngIf="hasDrawnItems()">
+          לא ניתן להשלים את ההזמנה כאשר ישנם מוצרים שכבר הוגרלו בסל.
+        </p>
+      </div>
+  
+    </div>
+  
+    <ng-template #emptyCart>
+      <div class="empty-cart-message">
+        <h2>הסל שלך מחכה שתמלאי אותו... 🛒</h2>
+        <button routerLink="/products" class="checkout-button">בואי נבחר מוצרים</button>
+      </div>
+    </ng-template>
+  </div>

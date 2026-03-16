@@ -1,0 +1,25 @@
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">🎟️ המכירה הסינית</div>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">בית</a>
+      <a routerLink="/products" routerLinkActive="active">הפרסים שלנו</a>
+      <a routerLink="/cart" routerLinkActive="active">סל קניות</a>
+      <a routerLink="/register" class="register-btn" routerLinkActive="active"> הרשמה</a>
+      <a routerLink="/login" class="login-btn" routerLinkActive="active">כניסת מנהל</a>
+      <a  *ngIf="isLoggedIn" routerLink="/logout" class="logout-btn" routerLinkActive="active">התנתקות</a>
+      <a *ngIf="isAdmin" routerLink="/sponsors" routerLinkActive="active">ספונסרים</a>
+      <a *ngIf="isAdmin" routerLink="/raffle" routerLinkActive="active">ביצוע הגרלה</a>
+      
+    </div>
+  </div>
+</nav>
+
+<main class="content-area">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <p>© 2026 המכירה הסינית הגדולה • כל הזכויות שמורות</p>
+</footer>

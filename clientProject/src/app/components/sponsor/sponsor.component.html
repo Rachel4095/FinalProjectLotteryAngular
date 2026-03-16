@@ -1,0 +1,161 @@
+<!-- 
+
+ <div class="sponsors-container">
+    <h2 class="page-title">התורמים הנדיבים שלנו</h2>
+    
+<div class="filter-bar">
+    <input type="text" (input)="searchByName($event)" placeholder="חפש לפי שם...">
+    <input type="text" (input)="searchByEmail($event)" placeholder="חפש לפי מייל...">
+    <input type="text" (input)="searchByGift($event)" placeholder="חפש לפי מתנה...">
+</div>
+
+    <button class="btn-add-sponsor" (click)="openModal()">
+        <span class="icon">+</span> הוספת תורם
+    </button>
+    
+    <div class="sponsors-grid">
+        <div class="sponsor-card" *ngFor="let sponsor of sponsors">
+            <div class="sponsor-header">
+                <div class="sponsor-avatar">{{ sponsor.fullName?.charAt(0) }}</div>
+                <div class="sponsor-info">
+                    <h3>{{ sponsor.fullName }}</h3>
+                    <p class="email">{{ sponsor.email }}</p>
+                </div>
+            </div>
+
+            <div class="sponsor-body">
+                <p class="contribution-title">מוצרים שנתרמו ({{ sponsor.products?.length || 0 }}):</p>
+                <ul class="product-list">
+                    <li *ngFor="let prod of sponsor.products">
+                        <span class="product-name">{{ prod.name }}</span>
+                        <span class="product-price">{{ prod.price }} ₪</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sponsor-footer">
+                <div class="action-buttons">
+                    <button class="btn-delete" (click)="deleteSponsor(sponsor.id)" title="מחיקת תורם">
+                        <span class="icon">🗑</span>
+                    </button>
+                    <button class="btn-edit" (click)="openEditModal(sponsor)" title="עריכת תורם">
+                        <span class="icon">✏️</span>
+                    </button>
+                </div>
+                <button class="btn-contact">צרי קשר</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h3>{{ isEditMode ? 'עריכת פרטי תורם' : 'הוספת תורם חדש' }}</h3>
+                <button class="close-btn" (click)="closeModal()">&times;</button>
+            </div>
+            
+            <form (submit)="saveSponsor()">
+                <div class="form-group">
+                    <label>שם מלא</label>
+                    <input type="text" [(ngModel)]="newSponsor.fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>אימייל</label>
+                    <input type="email" [(ngModel)]="newSponsor.email" name="email" required>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" (click)="closeModal()">ביטול</button>
+                    <button type="submit" class="btn-save">
+                        {{ isEditMode ? 'עדכן שינויים' : 'שמור תורם' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> -->
+
+<div class="sponsors-container">
+    <h2 class="page-title">התורמים הנדיבים שלנו</h2>
+
+    <div class="filter-bar">
+        <input type="text" (input)="searchByName($event)" placeholder="חפש לפי שם...">
+        <input type="text" (input)="searchByEmail($event)" placeholder="חפש לפי מייל...">
+        <input type="text" (input)="searchByGift($event)" placeholder="חפש לפי מתנה...">
+    </div>
+
+    <button class="btn-add-sponsor" (click)="openModal()">
+        <span class="icon">+</span> הוספת תורם
+    </button>
+
+    <div class="sponsors-grid" *ngIf="sponsors.length > 0">
+        <div class="sponsor-card" *ngFor="let sponsor of sponsors">
+            <div class="sponsor-header">
+                <div class="sponsor-avatar">{{ sponsor.fullName?.charAt(0) }}</div>
+                <div class="sponsor-info">
+                    <h3>{{ sponsor.fullName }}</h3>
+                    <p class="email">{{ sponsor.email }}</p>
+                </div>
+            </div>
+
+            <div class="sponsor-body">
+                <p class="contribution-title">מוצרים שנתרמו ({{ sponsor.products?.length || 0 }}):</p>
+                <ul class="product-list">
+                    <li *ngFor="let prod of sponsor.products">
+                        <span class="product-name">{{ prod.name }}</span>
+                        <span class="product-price">{{ prod.price }} ₪</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sponsor-footer">
+                <div class="action-buttons">
+                    <button class="btn-delete" (click)="deleteSponsor(sponsor.id)" title="מחיקת תורם">
+                        <span class="icon">🗑</span>
+                    </button>
+                    <button class="btn-edit" (click)="openEditModal(sponsor)" title="עריכת תורם">
+                        <span class="icon">✏️</span>
+                    </button>
+                </div>
+                <button class="btn-contact">צרי קשר</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="no-results" *ngIf="searchNotFound && sponsors.length === 0">
+        <div class="no-results-content">
+            <span class="no-results-icon">🔍</span>
+            <p>מצטערים, לא מצאנו תורם שתואם לחיפוש שלך.</p>
+            <button (click)="getSponsors(); searchNotFound = false;" class="btn-clear-search">חזור לרשימה המלאה</button>
+        </div>
+    </div>
+
+</div>
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>{{ isEditMode ? 'עריכת פרטי תורם' : 'הוספת תורם חדש' }}</h3>
+            <button class="close-btn" (click)="closeModal()">&times;</button>
+        </div>
+        
+        <form (submit)="saveSponsor()">
+            <div class="form-group">
+                <label>שם מלא</label>
+                <input type="text" [(ngModel)]="newSponsor.fullName" name="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label>אימייל</label>
+                <input type="email" [(ngModel)]="newSponsor.email" name="email" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" (click)="closeModal()">ביטול</button>
+                <button type="submit" class="btn-save">
+                    {{ isEditMode ? 'עדכן שינויים' : 'שמור תורם' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
